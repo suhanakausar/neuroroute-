@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+node_modules/
+data/*.csv
+
+.venv_old/
+.env
+.env.*
+!.env.example
+

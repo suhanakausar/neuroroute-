@@ -1,0 +1,20 @@
+PRIOR ART NOTES
+
+Basic routers: RouteLLM (strong vs weak, preference data), Not Diamond (recommends a model),
+Martian (paid routing service).
+
+Closest works (checked):
+1. Conformal LLM Routing with Distribution-Free Safety Guarantees (ACL 2026) - formal bound on cheap-model failure; offline calibration, no live audit loop or dashboard.
+2. RACER (risk-aware calibrated routing) - calibrated once, not continuously adjusted from live audits.
+3. Conformal Arbitrage - threshold keeps error frequency within a quota; not a running system with live auditing.
+4. RouteNLP - closed loop with conformal cascading and distillation; no customer-facing SLA dashboard.
+5. LiteLLM shadow eval - samples traffic and has an LLM judge compare answers; measures only, does not auto-tune routing to hold an SLA.
+
+Honest positioning: not a new theory. A live, working closed loop:
+user sets quality limit -> cheapest safe path -> shadow audit measures regret
+-> controller adjusts threshold -> dashboard proves the limit is held, including after drift.
+
+Risks to be honest about:
+- Audit costs extra tokens, so report net savings after audit overhead.
+- Small samples make the bound wide at first (shown on the dashboard).
+- Judging "cheap answer correct?" needs ground truth; datasets with known answers are used.
